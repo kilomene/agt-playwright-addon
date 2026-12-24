@@ -3,11 +3,11 @@
 The **gallery** is a single page, served by your dev server at the URL you set as `baseURL` in your
 Playwright config, that exposes two methods on `window` for Playwright to drive:
 
-- `window.mount(params)` — render a story.
-- `window.unmount()` — unmount the current story.
+- `window.mount(params)`, render a story.
+- `window.unmount()`, unmount the current story.
 
 The built-in `mount` fixture navigates to the gallery, then calls `window.mount` via
-`page.evaluate()`. Keep props to plain serializable data — where the component takes callbacks,
+`page.evaluate()`. Keep props to plain serializable data, where the component takes callbacks,
 the story creates the state, provides the callbacks and records the state into a hidden form for
 the test to assert on.
 
@@ -15,37 +15,37 @@ the test to assert on.
 
 `params` is `{ story, props }`, straight from the test's `mount(story, props)` call:
 
-- `story` — the story id (string). Resolve it (see id grammar) to a component.
-- `props` — the plain serializable props object passed to the component.
+- `story`, the story id (string). Resolve it (see id grammar) to a component.
+- `props`, the plain serializable props object passed to the component.
 
 Render the resolved component with `props` into `#root`. Return a `Promise` that resolves once the
 component is mounted and **rejects on failure** (unknown story, render throw). The rejection
-surfaces as the test's `await mount(...)` throwing, with a real stack — there is no HTTP-status or
+surfaces as the test's `await mount(...)` throwing, with a real stack, there is no HTTP-status or
 DOM-attribute signalling.
 
 **Reuse the root across calls.** The test's `component.update(props)` calls `window.mount` again
 with the same story and new props, **without navigating**. If you render into the same root /
 instance rather than recreating it, the framework reconciles and component-internal state is
-preserved — that is CT's `update()`. Recreating the root each call (or navigating) resets state, so
+preserved, that is CT's `update()`. Recreating the root each call (or navigating) resets state, so
 reuse it: create it on first mount and render into it on every call. The framework reconciles,
 remounting on its own only when the story (component type) changes.
 
 **`window.mount` is your setup/teardown hook.** It is the browser-side equivalent of CT's
 `beforeMount` / `afterMount`: install providers or plugins, seed a store, start an in-browser mock
-server *before* you render, and run post-render work *after* — all inside this one function,
+server *before* you render, and run post-render work *after*, all inside this one function,
 branched on the `story` / `props` the test passed. There is no separate hook registry; the function
 you own is the hook.
 
 ## `window.unmount()`
 
 Unmount the current story from `#root` and return a `Promise`. The test calls it via
-`component.unmount()`. Needed only to assert teardown/cleanup effects — each `mount` navigates
+`component.unmount()`. Needed only to assert teardown/cleanup effects, each `mount` navigates
 fresh, so tests are already isolated.
 
 ## `#root`
 
 Render the component into an element with `id="root"`. `mount` returns a `Locator` for `#root`
-itself, so tests scope their queries from there — `component.getByRole('button').click()`, not
+itself, so tests scope their queries from there, `component.getByRole('button').click()`, not
 `component.click()`. Stories are free to render fragments, e.g. the component plus a hidden form
 recording its state.
 
@@ -53,7 +53,7 @@ recording its state.
 
 The gallery owns resolution; `mount` passes the id through untouched. Recommended scheme:
 
-- `<path under src, without the .story.* extension>/<ExportName>` — e.g.
+- `<path under src, without the .story.* extension>/<ExportName>`, e.g.
   `src/components/Button.story.tsx` export `Primary` → `components/Button/Primary`.
 - Any unique trailing suffix resolves too: `Button/Primary`.
 - A single-file-component story (`Button.story.vue`) is one story, addressed by its path alone
@@ -61,7 +61,7 @@ The gallery owns resolution; `mount` passes the id through untouched. Recommende
 
 ## Worked example (React + Vite SPA)
 
-An illustration of the contract, **not** a file to copy — implement the equivalent for your stack.
+An illustration of the contract, **not** a file to copy, implement the equivalent for your stack.
 `import.meta.glob` stays inline here: Vite analyzes it statically, relative to this file, so it
 cannot be moved into shared/shipped code. That is exactly why the gallery is yours to own.
 
@@ -109,7 +109,7 @@ let root: Root | undefined;
 ## Vue variant (state-preserving)
 
 Vue's `createApp(...).mount()` builds a fresh instance each call, so mount a small **reactive host**
-once and update its refs — updating them re-renders in place, which is what preserves state across
+once and update its refs, updating them re-renders in place, which is what preserves state across
 `update()`:
 
 ```ts

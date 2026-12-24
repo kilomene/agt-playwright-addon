@@ -11270,7 +11270,7 @@ export interface Browser {
    * [browserContext.close([options])](https://playwright.dev/docs/api/class-browsercontext#browser-context-close) when
    * your code is done with the [BrowserContext](https://playwright.dev/docs/api/class-browsercontext), and before
    * calling [browser.close([options])](https://playwright.dev/docs/api/class-browser#browser-close). This will ensure
-   * the `context` is closed gracefully and any artifacts—like HARs and videos—are fully flushed and saved.
+   * the `context` is closed gracefully and any artifacts, like HARs and videos, are fully flushed and saved.
    *
    * **Usage**
    *
@@ -18296,7 +18296,7 @@ export interface BrowserType<Unused = {}> {
 
     /**
      * Host to use for the web socket. It is optional and defaults to `localhost`, accepting connections only from the
-     * loopback interface. Pass an explicit address (e.g. `0.0.0.0`) to accept connections from the network — be aware
+     * loopback interface. Pass an explicit address (e.g. `0.0.0.0`) to accept connections from the network, be aware
      * this exposes the browser RPC to anything that can reach the listening port.
      */
     host?: string;
@@ -19700,7 +19700,7 @@ export interface APIRequest {
  * [browserContext.request](https://playwright.dev/docs/api/class-browsercontext#browser-context-request) or
  * [page.request](https://playwright.dev/docs/api/class-page#page-request) (these return the
  *
- * **same instance** — `page.request` is a shortcut for `page.context().request`). You can also create a standalone,
+ * **same instance**, `page.request` is a shortcut for `page.context().request`). You can also create a standalone,
  * isolated instance with
  * [apiRequest.newContext([options])](https://playwright.dev/docs/api/class-apirequest#api-request-new-context).
  *
@@ -21176,7 +21176,7 @@ export interface Coverage {
  * await page.goto('https://example.com/register');
  * await page.getByRole('button', { name: 'Create a passkey' }).click();
  *
- * // Read back the passkey the page registered — it includes the private key.
+ * // Read back the passkey the page registered, it includes the private key.
  * const [credential] = await context.credentials.get({ rpId: 'example.com' });
  * fs.writeFileSync('playwright/.auth/passkey.json', JSON.stringify(credential));
  * ```
@@ -21190,7 +21190,7 @@ export interface Coverage {
  *
  * const page = await context.newPage();
  * await page.goto('https://example.com/login');
- * // navigator.credentials.get() resolves the captured passkey — already signed in.
+ * // navigator.credentials.get() resolves the captured passkey, already signed in.
  * ```
  *
  * **Usage: save credentials in the storage state, restore later**
@@ -21281,7 +21281,7 @@ export interface Credentials {
   }>;
 
   /**
-   * Removes a credential from the authenticator by its id. Works for any credential currently held — both those seeded
+   * Removes a credential from the authenticator by its id. Works for any credential currently held, both those seeded
    * with [credentials.create(rpId[, options])](https://playwright.dev/docs/api/class-credentials#credentials-create)
    * and those the page registered itself by calling `navigator.credentials.create()`.
    * @param id Base64url-encoded credential id.
@@ -21298,7 +21298,7 @@ export interface Credentials {
    *
    * Each returned credential includes its private and public keys and the current signature counter, so a passkey the
    * app just registered can be saved and re-seeded into a later test with
-   * [credentials.create(rpId[, options])](https://playwright.dev/docs/api/class-credentials#credentials-create) — see
+   * [credentials.create(rpId[, options])](https://playwright.dev/docs/api/class-credentials#credentials-create), see
    * the second example in the class overview.
    * @param options
    */
@@ -21404,9 +21404,9 @@ export interface Debugger {
    * [debugger.runTo(location)](https://playwright.dev/docs/api/class-debugger#debugger-run-to) to step while paused.
    *
    * Note that [page.pause()](https://playwright.dev/docs/api/class-page#page-pause) is equivalent to a "debugger"
-   * statement — it pauses execution at the call site immediately. On the contrary,
+   * statement, it pauses execution at the call site immediately. On the contrary,
    * [debugger.requestPause()](https://playwright.dev/docs/api/class-debugger#debugger-request-pause) is equivalent to
-   * "pause on next statement" — it configures the debugger to pause before the next action is executed.
+   * "pause on next statement", it configures the debugger to pause before the next action is executed.
    */
   requestPause(): Promise<void>;
 
@@ -24318,7 +24318,7 @@ export interface WebStorage {
  * ```
  *
  * The replacement persists until the application is closed. Synchronous variants (`showOpenDialogSync`,
- * `showSaveDialogSync`, `showMessageBoxSync`) can be stubbed the same way — just return the value directly instead of
+ * `showSaveDialogSync`, `showMessageBoxSync`) can be stubbed the same way, just return the value directly instead of
  * a `Promise`.
  */
 export interface Electron {
@@ -24797,7 +24797,7 @@ export interface Android {
 
     /**
      * Host to use for the web socket. It is optional and defaults to `localhost`, accepting connections only from the
-     * loopback interface. Pass an explicit address (e.g. `0.0.0.0`) to accept connections from the network — be aware
+     * loopback interface. Pass an explicit address (e.g. `0.0.0.0`) to accept connections from the network, be aware
      * this exposes the device RPC to anything that can reach the listening port.
      */
     host?: string;

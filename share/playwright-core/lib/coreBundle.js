@@ -5818,7 +5818,7 @@ function snapshotNodes(snapshot3) {
       if (typeof n === "string") {
         nodes.push(n);
       } else if (isNodeNameAttributesChildNodesSnapshot(n)) {
-        const [, , ...children] = n;
+        const [, ...children] = n;
         for (const child of children)
           visit(child);
         nodes.push(n);
@@ -21635,7 +21635,7 @@ var init_dom = __esm({
               return "accepted";
             }, { payloads, data, point }));
             if (result2 === "not-accepted")
-              throw new NonRecoverableDOMError("Drop target did not accept the drop \u2014 its dragover handler did not call preventDefault()");
+              throw new NonRecoverableDOMError("Drop target did not accept the drop,  its dragover handler did not call preventDefault()");
           } finally {
             if (disposeHandle)
               handle.dispose();
@@ -44768,7 +44768,7 @@ ${remoteDebuggingHint(channel)}`);
           const proxyURL = new URL(proxy.server);
           const isSocks = proxyURL.protocol === "socks5:";
           if (isSocks && !options.socksProxyPort) {
-            chromeArguments.push(`--host-resolver-rules="MAP * ~NOTFOUND , EXCLUDE ${proxyURL.hostname}"`);
+            chromeArguments.push(`--host-resolver-rules="MAP * ~NOTFOUND, EXCLUDE ${proxyURL.hostname}"`);
           }
           chromeArguments.push(`--proxy-server=${proxy.server}`);
           const proxyBypassRules = [];
@@ -44971,7 +44971,7 @@ var init_bidiChromium = __esm({
           const proxyURL = new URL(proxy.server);
           const isSocks = proxyURL.protocol === "socks5:";
           if (isSocks && !options.socksProxyPort) {
-            chromeArguments.push(`--host-resolver-rules="MAP * ~NOTFOUND , EXCLUDE ${proxyURL.hostname}"`);
+            chromeArguments.push(`--host-resolver-rules="MAP * ~NOTFOUND, EXCLUDE ${proxyURL.hostname}"`);
           }
           chromeArguments.push(`--proxy-server=${proxy.server}`);
           const proxyBypassRules = [];
@@ -51209,7 +51209,7 @@ var init_wvPage = __esm({
       }
       async navigateFrame(frame, url3, referrer) {
         if (frame.parentFrame())
-          throw new Error("Navigating subframes is not supported on stock WebKit RDP \u2014 only the main frame can be navigated.");
+          throw new Error("Navigating subframes is not supported on stock WebKit RDP,  only the main frame can be navigated.");
         if (url3.startsWith("data:"))
           return await this._navigateToDataUrl(frame, url3);
         return await this._navigateMainFrame(frame, url3);
@@ -52019,7 +52019,7 @@ var init_wvBrowser = __esm({
         } else {
           await this._syncTabs();
           if (!this._tabs.size)
-            throw new Error(`No Mobile Safari tabs found at ${this._proxyBase}/json \u2014 open Safari first.`);
+            throw new Error(`No Mobile Safari tabs found at ${this._proxyBase}/json,  open Safari first.`);
         }
         this._page = this._firstTab().page;
       }
@@ -62020,7 +62020,7 @@ var init_frame = __esm({
         if (payload.files !== void 0) {
           const converted = await convertInputFiles(payload.files, this.page().context());
           if (converted.localDirectory || converted.directoryStream)
-            throw new Error("Dropping a directory is not supported \u2014 pass individual files.");
+            throw new Error("Dropping a directory is not supported,  pass individual files.");
           fileParams = { payloads: converted.payloads, localPaths: converted.localPaths, streams: converted.streams };
         }
         const dataArray = payload.data ? Object.entries(payload.data).map(([mimeType, value2]) => ({ mimeType, value: value2 })) : void 0;
@@ -74895,7 +74895,7 @@ var init_browserModel = __esm({
       constructor(sendToExtension) {
         // Set only while a Playwright CDP connection is attached (see
         // `connectOverCDP`). Before that, any attempt to emit to Playwright is a
-        // no-op — the model is observation-only during the extension handshake.
+        // no-op, the model is observation-only during the extension handshake.
         this._sendToCDPClient = null;
         // Tabs observed via chrome.tabs.onCreated, whether or not the debugger is attached yet.
         this._knownTabs = /* @__PURE__ */ new Map();
@@ -74907,8 +74907,7 @@ var init_browserModel = __esm({
       }
       // Wires the model's CDP output sink. Called by the handler once the
       // extension handshake is done and a Playwright CDP client is ready to
-      // receive events. Before this call the model is observation-only —
-      // `Target.attachedToTarget` etc. would be answered into a black hole.
+      // receive events. Before this call the model is observation-only, // `Target.attachedToTarget` etc. would be answered into a black hole.
       connectOverCDP(sendToCDPClient) {
         this._sendToCDPClient = sendToCDPClient;
       }
@@ -75062,7 +75061,7 @@ var init_cdpRelayV2 = __esm({
     ExtensionProtocolV2 = class {
       constructor(sendCommand) {
         // Resolved by `extension.initialized`. Purely a handshake signal for the
-        // relay — the model itself is oblivious to this phase.
+        // relay, the model itself is oblivious to this phase.
         this._ready = new ManualPromise();
         this._model = new BrowserModel(sendCommand);
         void this._ready.catch(logUnhandledError);

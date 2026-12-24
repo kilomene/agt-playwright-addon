@@ -1,17 +1,17 @@
 # Vue setup
 
-Follow the setup workflow in `SKILL.md`. Implement the gallery per `references/gallery-spec.md`, exposing `window.mount`/`window.unmount` — in Vue, mount with `app = createApp(h(story, props)); app.mount('#root')` and unmount with `app.unmount()`; this page covers Vue-specific details.
+Follow the setup workflow in `SKILL.md`. Implement the gallery per `references/gallery-spec.md`, exposing `window.mount`/`window.unmount`, in Vue, mount with `app = createApp(h(story, props)); app.mount('#root')` and unmount with `app.unmount()`; this page covers Vue-specific details.
 
 ## Files
 
-- `playwright/gallery/` — the gallery you implement to `references/gallery-spec.md` (an `index.html` + a `main.ts` module). Requires Vue 3.
+- `playwright/gallery/`, the gallery you implement to `references/gallery-spec.md` (an `index.html` + a `main.ts` module). Requires Vue 3.
 - Stories: `src/**/*.story.{ts,js,vue}`; example in `templates/vue/Button.story.ts`.
 
 ## Two ways to write stories
 
-**Render-function stories** (`Button.story.ts`) — several scenarios per file, one named export each; see `templates/vue/Button.story.ts`. Uses `defineComponent` + `h()`, no SFC compilation involved.
+**Render-function stories** (`Button.story.ts`), several scenarios per file, one named export each; see `templates/vue/Button.story.ts`. Uses `defineComponent` + `h()`, no SFC compilation involved.
 
-**Single-file-component stories** (`Button.primary.story.vue`) — one story per file, full template syntax:
+**Single-file-component stories** (`Button.primary.story.vue`), one story per file, full template syntax:
 
 ```vue
 <script setup lang="ts">
@@ -45,7 +45,7 @@ export function withStore(story: Component) {
 }
 ```
 
-For plugins that must be installed on the app instance (`app.use(...)`), add them in your gallery right after `createApp(...)` — that is the equivalent of the app's own bootstrap.
+For plugins that must be installed on the app instance (`app.use(...)`), add them in your gallery right after `createApp(...)`, that is the equivalent of the app's own bootstrap.
 
 ## Typed props
 
@@ -68,7 +68,7 @@ import type { WithTitle } from './Button.story';
 const component = await mount<typeof WithTitle>('components/Button/WithTitle', { title: 'Hello' });
 ```
 
-Alternatively, generate gallery types so the id itself is typed and no type import is needed: `mount('acme-ui/components/Button/WithTitle', { title: 'Hello' })` — see `references/typing.md`.
+Alternatively, generate gallery types so the id itself is typed and no type import is needed: `mount('acme-ui/components/Button/WithTitle', { title: 'Hello' })`, see `references/typing.md`.
 
 Options-API stories (`defineComponent({ props: { ... } })`) infer props the same way. For `.story.vue` SFC stories, prop types are only inferable when the setup generates SFC types (Volar/vue-tsc); otherwise pass the props type directly: `mount<{ title?: string }>('components/Button.primary', { title: 'Hello' })`.
 
